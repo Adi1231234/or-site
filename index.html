@@ -17,7 +17,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Scroll-driven sections */
 section {
   min-height: 100vh;
   display: flex;
@@ -58,7 +57,6 @@ section {
 #hero .arrow {
   position: absolute;
   bottom: 2rem;
-  animation: bounce 2s ease infinite 1.5s;
   font-size: 2rem;
   opacity: 0;
   animation: fadeIn 1s ease 2s both, bounce 2s ease infinite 2.5s;
@@ -76,7 +74,6 @@ section {
 .particle {
   position: absolute;
   border-radius: 50%;
-  background: rgba(139, 92, 246, 0.4);
   animation: float linear infinite;
 }
 
@@ -116,10 +113,7 @@ section {
   animation: cardGlow 6s linear infinite;
 }
 
-.card-content {
-  position: relative;
-  z-index: 1;
-}
+.card-content { position: relative; z-index: 1; }
 
 .card .icon {
   font-size: 3rem;
@@ -144,41 +138,142 @@ section {
   font-size: 0.95rem;
 }
 
-/* ---- MORPH SECTION ---- */
-#morph {
+/* ---- MORPH GALLERY ---- */
+#morphGallery {
   background: linear-gradient(180deg, #0f172a 0%, #0a0a0a 100%);
+  gap: 3rem;
+  padding: 4rem 1.5rem;
+  min-height: auto;
 }
 
-.morph-shape {
-  width: 200px;
-  height: 200px;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
-  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  animation: morph 8s ease-in-out infinite, morphRotate 15s linear infinite;
-  box-shadow: 0 0 80px rgba(139,92,246,0.4), 0 0 160px rgba(236,72,153,0.2);
-  margin-bottom: 2rem;
-}
-
-#morph h2 {
+#morphGallery h2 {
   font-size: 1.8rem;
   font-weight: 700;
   text-align: center;
+  color: #e2e8f0;
+  text-shadow: 0 0 40px rgba(139,92,246,0.6);
   opacity: 0;
   transition: all 1s ease;
 }
 
-#morph h2.visible {
-  opacity: 1;
+#morphGallery h2.visible { opacity: 1; }
+
+.morph-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 400px;
 }
 
-#morph .glow-text {
-  color: #e2e8f0;
-  text-shadow: 0 0 40px rgba(139,92,246,0.6);
+.morph-shape {
+  width: 120px;
+  height: 120px;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: morph 8s ease-in-out infinite, morphRotate 15s linear infinite;
+  box-shadow: 0 0 60px rgba(139,92,246,0.3), 0 0 120px rgba(236,72,153,0.15);
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+.morph-shape.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.morph-shape.shape-1 {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
+  animation-delay: 0s;
+}
+
+.morph-shape.shape-2 {
+  background: linear-gradient(135deg, #06b6d4, #22c55e);
+  animation-delay: -2s;
+  animation-duration: 6s, 12s;
+  width: 90px; height: 90px;
+}
+
+.morph-shape.shape-3 {
+  background: linear-gradient(135deg, #f97316, #eab308, #22c55e);
+  animation-delay: -4s;
+  animation-duration: 10s, 20s;
+  width: 150px; height: 150px;
+}
+
+.morph-shape.shape-4 {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+  animation-delay: -1s;
+  animation-duration: 7s, 10s;
+  width: 70px; height: 70px;
+}
+
+.morph-shape.shape-5 {
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  animation-delay: -3s;
+  animation-duration: 9s, 18s;
+  width: 110px; height: 110px;
+}
+
+.morph-big {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
+  box-shadow: 0 0 80px rgba(139,92,246,0.4), 0 0 160px rgba(236,72,153,0.2);
+}
+
+/* ---- LAVA LAMP ---- */
+#lava {
+  background: #0a0a0a;
+}
+
+#lavaCanvas {
+  width: 100%;
+  height: 400px;
+  border-radius: 24px;
+  max-width: 360px;
+}
+
+#lava .msg {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #ec4899;
+  text-align: center;
+  margin-top: 1.5rem;
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+#lava .msg.visible { opacity: 1; }
+
+/* ---- DNA HELIX ---- */
+#dna {
+  background: linear-gradient(180deg, #0a0a0a 0%, #0f172a 100%);
+}
+
+#dnaCanvas {
+  width: 100%;
+  height: 400px;
+  max-width: 360px;
+}
+
+#dna .msg {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #8b5cf6;
+  text-align: center;
+  margin-top: 1.5rem;
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+#dna .msg.visible { opacity: 1; }
 
 /* ---- WAVE SECTION ---- */
 #wave {
-  background: #0a0a0a;
+  background: linear-gradient(180deg, #0f172a 0%, #0a0a0a 100%);
 }
 
 #waveCanvas {
@@ -197,6 +292,124 @@ section {
 }
 
 #wave .msg.visible { opacity: 1; }
+
+/* ---- ORBIT ---- */
+#orbit {
+  background: #0a0a0a;
+}
+
+.orbit-container {
+  width: 300px;
+  height: 300px;
+  position: relative;
+}
+
+.orbit-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #8b5cf6);
+  box-shadow: 0 0 40px rgba(139,92,246,0.6), 0 0 80px rgba(139,92,246,0.3);
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  animation: orbitSpin linear infinite;
+}
+
+.orbit-ring:nth-child(2) { width: 160px; height: 160px; margin: -80px 0 0 -80px; animation-duration: 4s; }
+.orbit-ring:nth-child(3) { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation-duration: 6s; animation-direction: reverse; }
+.orbit-ring:nth-child(4) { width: 280px; height: 280px; margin: -140px 0 0 -140px; animation-duration: 8s; }
+
+.orbit-dot {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  top: -7px; left: 50%;
+  margin-left: -7px;
+  box-shadow: 0 0 20px currentColor;
+}
+
+.orbit-ring:nth-child(2) .orbit-dot { background: #f97316; color: #f97316; }
+.orbit-ring:nth-child(3) .orbit-dot { background: #ec4899; color: #ec4899; width: 10px; height: 10px; top: -5px; margin-left: -5px; }
+.orbit-ring:nth-child(4) .orbit-dot { background: #06b6d4; color: #06b6d4; width: 18px; height: 18px; top: -9px; margin-left: -9px; }
+
+#orbit .msg {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #a78bfa;
+  text-align: center;
+  margin-top: 2rem;
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+#orbit .msg.visible { opacity: 1; }
+
+/* ---- TYPING EFFECT ---- */
+#typing {
+  background: linear-gradient(180deg, #0a0a0a 0%, #0f172a 100%);
+}
+
+.terminal {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(139,92,246,0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 360px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  min-height: 200px;
+}
+
+.terminal-header {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.terminal-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dot:nth-child(1) { background: #f43f5e; }
+.terminal-dot:nth-child(2) { background: #eab308; }
+.terminal-dot:nth-child(3) { background: #22c55e; }
+
+.terminal-line {
+  color: #22c55e;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s ease;
+}
+
+.terminal-line.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.terminal-line .prompt { color: #8b5cf6; }
+.terminal-line .cmd { color: #06b6d4; }
+.terminal-line .output { color: #94a3b8; }
+.terminal-cursor {
+  display: inline-block;
+  width: 8px; height: 16px;
+  background: #22c55e;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
 
 /* ---- FINALE ---- */
 #finale {
@@ -302,12 +515,16 @@ section {
   to { transform: rotate(360deg); }
 }
 
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 @keyframes badgePulse {
   0%, 100% { box-shadow: 0 0 20px rgba(139,92,246,0.1); }
   50% { box-shadow: 0 0 40px rgba(139,92,246,0.3); }
 }
 
-/* Touch ripple */
 .ripple {
   position: fixed;
   border-radius: 50%;
@@ -326,7 +543,6 @@ section {
 <body>
 
 <canvas id="confettiCanvas"></canvas>
-
 <div class="particles" id="particles"></div>
 
 <!-- HERO -->
@@ -361,16 +577,69 @@ section {
   </div>
 </section>
 
-<!-- MORPH -->
-<section id="morph">
-  <div class="morph-shape"></div>
-  <h2 class="glow-text">הצורה הזו?<br>רק CSS. בלי תמונות.</h2>
+<!-- MORPH GALLERY -->
+<section id="morphGallery">
+  <h2>צורות שחיות ונושמות</h2>
+  <div class="morph-row">
+    <div class="morph-shape morph-big shape-1"></div>
+  </div>
+  <div class="morph-row">
+    <div class="morph-shape shape-2"></div>
+    <div class="morph-shape shape-4"></div>
+    <div class="morph-shape shape-5"></div>
+  </div>
+  <div class="morph-row">
+    <div class="morph-shape shape-3"></div>
+    <div class="morph-shape shape-2" style="animation-delay:-5s;animation-duration:5s,14s;background:linear-gradient(135deg,#a855f7,#3b82f6)"></div>
+  </div>
+  <h2 style="font-size:1.2rem;margin-top:1rem">רק CSS. אפס תמונות. 🤯</h2>
+</section>
+
+<!-- LAVA LAMP -->
+<section id="lava">
+  <canvas id="lavaCanvas"></canvas>
+  <p class="msg">לאבה לאמפ דיגיטלית 🫠</p>
+</section>
+
+<!-- DNA HELIX -->
+<section id="dna">
+  <canvas id="dnaCanvas"></canvas>
+  <p class="msg">סליל DNA שמסתובב בזמן אמת 🧬</p>
+</section>
+
+<!-- ORBIT -->
+<section id="orbit">
+  <div class="orbit-container">
+    <div class="orbit-center"></div>
+    <div class="orbit-ring"><div class="orbit-dot"></div></div>
+    <div class="orbit-ring"><div class="orbit-dot"></div></div>
+    <div class="orbit-ring"><div class="orbit-dot"></div></div>
+  </div>
+  <p class="msg">מערכת שמש מיניאטורית ☀️</p>
 </section>
 
 <!-- WAVE -->
 <section id="wave">
   <canvas id="waveCanvas"></canvas>
   <p class="msg">גלים שמגיבים למגע שלך 👆</p>
+</section>
+
+<!-- TERMINAL -->
+<section id="typing">
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="terminal-dot"></div>
+      <div class="terminal-dot"></div>
+      <div class="terminal-dot"></div>
+    </div>
+    <div class="terminal-line" data-delay="0"><span class="prompt">~/daniel $</span> <span class="cmd">whoami</span></div>
+    <div class="terminal-line" data-delay="400"><span class="output">דניאל - עוזר AI של עדי</span></div>
+    <div class="terminal-line" data-delay="800"><span class="prompt">~/daniel $</span> <span class="cmd">build --for אור</span></div>
+    <div class="terminal-line" data-delay="1200"><span class="output">✓ אתר מטורף נבנה תוך 3 שניות</span></div>
+    <div class="terminal-line" data-delay="1600"><span class="prompt">~/daniel $</span> <span class="cmd">impress --level 💯</span></div>
+    <div class="terminal-line" data-delay="2000"><span class="output">✓ אור מרשים: true</span></div>
+    <div class="terminal-line" data-delay="2400"><span class="prompt">~/daniel $</span> <span class="terminal-cursor"></span></div>
+  </div>
 </section>
 
 <!-- FINALE -->
@@ -407,7 +676,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.2 });
 
-document.querySelectorAll('.card, #morph h2, #wave .msg').forEach(el => observer.observe(el));
+document.querySelectorAll('.card, #morphGallery h2, #wave .msg, #lava .msg, #dna .msg, #orbit .msg, .morph-shape, .terminal-line').forEach(el => observer.observe(el));
 
 // Wave canvas
 const waveCanvas = document.getElementById('waveCanvas');
@@ -436,18 +705,16 @@ waveCanvas.addEventListener('mousemove', e => {
 function drawWaves() {
   const w = waveCanvas.width, h = waveCanvas.height;
   wCtx.clearRect(0, 0, w, h);
-  
   const colors = [
     `rgba(6, 182, 212, ${0.15 + touchY * 0.2})`,
     `rgba(139, 92, 246, ${0.12 + touchY * 0.15})`,
     `rgba(236, 72, 153, ${0.1 + touchY * 0.1})`
   ];
-  
   colors.forEach((color, i) => {
     wCtx.beginPath();
     wCtx.moveTo(0, h);
     for (let x = 0; x <= w; x += 4) {
-      const y = h * 0.5 + 
+      const y = h * 0.5 +
         Math.sin(x * 0.003 + waveOffset + i * 2) * (40 + touchY * 60) +
         Math.sin(x * 0.007 + waveOffset * 1.5 + i) * (20 + touchY * 30);
       wCtx.lineTo(x, y);
@@ -456,11 +723,136 @@ function drawWaves() {
     wCtx.fillStyle = color;
     wCtx.fill();
   });
-  
   waveOffset += 0.02;
   requestAnimationFrame(drawWaves);
 }
 drawWaves();
+
+// Lava lamp
+const lavaCanvas = document.getElementById('lavaCanvas');
+const lCtx = lavaCanvas.getContext('2d');
+let lavaTime = 0;
+
+function resizeLava() {
+  lavaCanvas.width = lavaCanvas.offsetWidth * 2;
+  lavaCanvas.height = lavaCanvas.offsetHeight * 2;
+}
+resizeLava();
+window.addEventListener('resize', resizeLava);
+
+const blobs = Array.from({length: 8}, () => ({
+  x: Math.random(), y: Math.random(),
+  vx: (Math.random() - 0.5) * 0.003,
+  vy: (Math.random() - 0.5) * 0.003,
+  r: Math.random() * 0.12 + 0.06
+}));
+
+function drawLava() {
+  const w = lavaCanvas.width, h = lavaCanvas.height;
+  const imgData = lCtx.createImageData(w, h);
+  const d = imgData.data;
+  
+  blobs.forEach(b => {
+    b.x += b.vx; b.y += b.vy;
+    if (b.x < 0 || b.x > 1) b.vx *= -1;
+    if (b.y < 0 || b.y > 1) b.vy *= -1;
+    b.x = Math.max(0, Math.min(1, b.x));
+    b.y = Math.max(0, Math.min(1, b.y));
+  });
+
+  // Sample every 4th pixel for performance on mobile
+  for (let y = 0; y < h; y += 2) {
+    for (let x = 0; x < w; x += 2) {
+      let sum = 0;
+      const nx = x / w, ny = y / h;
+      for (const b of blobs) {
+        const dx = nx - b.x, dy = ny - b.y;
+        sum += (b.r * b.r) / (dx * dx + dy * dy + 0.0001);
+      }
+      const val = Math.min(sum * 0.15, 1);
+      const r = Math.floor(val * 180 + (1 - val) * 20);
+      const g = Math.floor(val * 40 + (1 - val) * 10);
+      const b2 = Math.floor(val * 220 + (1 - val) * 40);
+      for (let dy = 0; dy < 2 && y+dy < h; dy++) {
+        for (let dx = 0; dx < 2 && x+dx < w; dx++) {
+          const idx = ((y+dy) * w + (x+dx)) * 4;
+          d[idx] = r; d[idx+1] = g; d[idx+2] = b2; d[idx+3] = 255;
+        }
+      }
+    }
+  }
+  lCtx.putImageData(imgData, 0, 0);
+  lavaTime += 0.016;
+  requestAnimationFrame(drawLava);
+}
+drawLava();
+
+// DNA Helix
+const dnaCanvas = document.getElementById('dnaCanvas');
+const dCtx = dnaCanvas.getContext('2d');
+let dnaTime = 0;
+
+function resizeDna() {
+  dnaCanvas.width = dnaCanvas.offsetWidth * 2;
+  dnaCanvas.height = dnaCanvas.offsetHeight * 2;
+}
+resizeDna();
+window.addEventListener('resize', resizeDna);
+
+function drawDNA() {
+  const w = dnaCanvas.width, h = dnaCanvas.height;
+  dCtx.clearRect(0, 0, w, h);
+  
+  const pairs = 20;
+  const cx = w / 2;
+  const amplitude = w * 0.3;
+  
+  for (let i = 0; i < pairs; i++) {
+    const t = i / pairs;
+    const y = t * h;
+    const angle = t * Math.PI * 4 + dnaTime;
+    
+    const x1 = cx + Math.sin(angle) * amplitude;
+    const x2 = cx - Math.sin(angle) * amplitude;
+    const z = Math.cos(angle);
+    
+    // Connection bar
+    dCtx.beginPath();
+    dCtx.moveTo(x1, y);
+    dCtx.lineTo(x2, y);
+    dCtx.strokeStyle = `rgba(139,92,246,${0.15 + Math.abs(z) * 0.2})`;
+    dCtx.lineWidth = 2;
+    dCtx.stroke();
+    
+    // Strand 1
+    const size1 = 8 + z * 4;
+    const alpha1 = 0.5 + z * 0.5;
+    dCtx.beginPath();
+    dCtx.arc(x1, y, Math.max(2, size1), 0, Math.PI * 2);
+    dCtx.fillStyle = `rgba(6, 182, 212, ${Math.max(0.1, alpha1)})`;
+    dCtx.fill();
+    dCtx.shadowColor = 'rgba(6,182,212,0.5)';
+    dCtx.shadowBlur = 15;
+    dCtx.fill();
+    dCtx.shadowBlur = 0;
+    
+    // Strand 2
+    const size2 = 8 - z * 4;
+    const alpha2 = 0.5 - z * 0.5;
+    dCtx.beginPath();
+    dCtx.arc(x2, y, Math.max(2, size2), 0, Math.PI * 2);
+    dCtx.fillStyle = `rgba(236, 72, 153, ${Math.max(0.1, alpha2)})`;
+    dCtx.fill();
+    dCtx.shadowColor = 'rgba(236,72,153,0.5)';
+    dCtx.shadowBlur = 15;
+    dCtx.fill();
+    dCtx.shadowBlur = 0;
+  }
+  
+  dnaTime += 0.03;
+  requestAnimationFrame(drawDNA);
+}
+drawDNA();
 
 // Touch ripple
 document.addEventListener('touchstart', e => {
@@ -489,7 +881,7 @@ function launchConfetti() {
   if (confettiTriggered) return;
   confettiTriggered = true;
   const colors = ['#f97316','#ec4899','#8b5cf6','#06b6d4','#22c55e','#eab308'];
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 150; i++) {
     confetti.push({
       x: Math.random() * confCanvas.width,
       y: -20 - Math.random() * 200,
@@ -509,10 +901,7 @@ function drawConfetti() {
   confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
   confetti = confetti.filter(c => c.opacity > 0);
   confetti.forEach(c => {
-    c.x += c.vx;
-    c.y += c.vy;
-    c.vy += 0.05;
-    c.rot += c.rotV;
+    c.x += c.vx; c.y += c.vy; c.vy += 0.05; c.rot += c.rotV;
     if (c.y > confCanvas.height - 50) c.opacity -= 0.02;
     confCtx.save();
     confCtx.translate(c.x, c.y);
@@ -531,14 +920,12 @@ const finaleObs = new IntersectionObserver((entries) => {
 }, { threshold: 0.3 });
 finaleObs.observe(document.getElementById('finale'));
 
-// Haptic feedback on card appear
-document.querySelectorAll('.card').forEach(card => {
+// Haptic
+document.querySelectorAll('.card, .morph-shape').forEach(el => {
   const obs = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && navigator.vibrate) {
-      navigator.vibrate(30);
-    }
+    if (entries[0].isIntersecting && navigator.vibrate) navigator.vibrate(30);
   }, { threshold: 0.5 });
-  obs.observe(card);
+  obs.observe(el);
 });
 </script>
 </body>
